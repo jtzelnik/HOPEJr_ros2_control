@@ -1,0 +1,1626 @@
+<?xml version="1.0"?>
+<robot name="hopejr_arm">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-7.86852742040087E-05 -0.0262550435900155 0.0835897259527842"
+        rpy="0 0 0" />
+      <mass
+        value="0.500022295085323" />
+      <inertia
+        ixx="0.000558715828261898"
+        ixy="-7.50108683121086E-08"
+        ixz="-1.3733177530629E-08"
+        iyy="0.000909445072439288"
+        iyz="1.20783991752E-05"
+        izz="0.000930471055342369" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="shoulder_pitch_link">
+    <inertial>
+      <origin
+        xyz="-0.00024957127531281 -0.000934163911001204 0.0219675543689071"
+        rpy="0 0 0" />
+      <mass
+        value="0.110710692832463" />
+      <inertia
+        ixx="3.53090117221513E-05"
+        ixy="-4.69227377711874E-09"
+        ixz="1.40659877836101E-08"
+        iyy="3.20735402974758E-05"
+        iyz="1.34161451710253E-07"
+        izz="2.32397503260897E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/shoulder_pitch_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/shoulder_pitch_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="shoulder_pitch"
+    type="revolute">
+    <origin
+      xyz="-0.00030599 -0.06655 0.10417"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="shoulder_pitch_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.8"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="shoulder_roll_link">
+    <inertial>
+      <origin
+        xyz="-0.00183535398429489 0.0713547905224246 0.0372325810199481"
+        rpy="0 0 0" />
+      <mass
+        value="0.268658242082921" />
+      <inertia
+        ixx="0.000347869887804223"
+        ixy="-1.87488090509738E-05"
+        ixz="3.76068295559236E-06"
+        iyy="0.000131459596562407"
+        iyz="3.91821639281886E-05"
+        izz="0.000261999012175794" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/shoulder_roll_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/shoulder_roll_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="shoulder_roll"
+    type="revolute">
+    <origin
+      xyz="0.04035 0 0.0482"
+      rpy="3.1416 1.5708 0" />
+    <parent
+      link="shoulder_pitch_link" />
+    <child
+      link="shoulder_roll_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.2"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="elbow_yaw_link">
+    <inertial>
+      <origin
+        xyz="-0.00244487921972144 -1.26850691959113E-05 -0.0605849644773821"
+        rpy="0 0 0" />
+      <mass
+        value="0.128618596952763" />
+      <inertia
+        ixx="0.000134835270937957"
+        ixy="-4.53553180219646E-09"
+        ixz="-4.89713409084503E-05"
+        iyy="0.000185712502671394"
+        iyz="-2.58545727287749E-08"
+        izz="5.90539745034406E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/elbow_yaw_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/elbow_yaw_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="elbow_yaw"
+    type="revolute">
+    <origin
+      xyz="0 0.1073 0.0402"
+      rpy="1.5708 -1.5708 0" />
+    <parent
+      link="shoulder_roll_link" />
+    <child
+      link="elbow_yaw_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.2"
+      upper="1.2"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="elbow_pitch_link">
+    <inertial>
+      <origin
+        xyz="0.040835577080581 0.00154341752279089 0.0334926596552724"
+        rpy="0 0 0" />
+      <mass
+        value="0.0854675325408705" />
+      <inertia
+        ixx="1.63471189597937E-05"
+        ixy="-1.33398685490921E-07"
+        ixz="-5.17889176971796E-07"
+        iyy="3.64674032975779E-05"
+        iyz="1.702991922111E-08"
+        izz="4.48004420681395E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/elbow_pitch_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/elbow_pitch_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="elbow_pitch"
+    type="revolute">
+    <origin
+      xyz="-0.0382 0.0327 -0.0924"
+      rpy="-1.5708 1.3869 3.1416" />
+    <parent
+      link="elbow_yaw_link" />
+    <child
+      link="elbow_pitch_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.2"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="wrist_roll_link">
+    <inertial>
+      <origin
+        xyz="-0.000204157699754876 -0.00365197490924594 -0.0422068210448859"
+        rpy="0 0 0" />
+      <mass
+        value="0.101000006188315" />
+      <inertia
+        ixx="7.58538818768196E-05"
+        ixy="9.04365203801524E-09"
+        ixz="-1.03055505565323E-06"
+        iyy="5.64675775167238E-05"
+        iyz="-5.74545980446826E-06"
+        izz="4.54599786684359E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/wrist_roll_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/wrist_roll_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wrist_roll"
+    type="revolute">
+    <origin
+      xyz="0.06488 0 0.0349"
+      rpy="2.5315 1.5708 -0.61025" />
+    <parent
+      link="elbow_pitch_link" />
+    <child
+      link="wrist_roll_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.8"
+      upper="0.8"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="wrist_pitch_link">
+    <inertial>
+      <origin
+        xyz="-0.00932120626607486 0.000693209667786125 0.0312813900738649"
+        rpy="0 0 0" />
+      <mass
+        value="0.0259464010185025" />
+      <inertia
+        ixx="1.46289806234374E-05"
+        ixy="3.9350645007307E-07"
+        ixz="-3.40242009865393E-08"
+        iyy="1.18569435452077E-05"
+        iyz="-1.90501499732461E-08"
+        izz="1.08682186790973E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/wrist_pitch_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/wrist_pitch_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wrist_pitch"
+    type="revolute">
+    <origin
+      xyz="0.031201 -1.0955E-05 -0.0899"
+      rpy="-1.5708 -1.5707 1.5708" />
+    <parent
+      link="wrist_roll_link" />
+    <child
+      link="wrist_pitch_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.4"
+      upper="0.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="wrist_yaw_link">
+    <inertial>
+      <origin
+        xyz="0.0455360486165293 -0.00931248197123691 0.0241426660689236"
+        rpy="0 0 0" />
+      <mass
+        value="0.0655341601762131" />
+      <inertia
+        ixx="3.52606127680738E-05"
+        ixy="1.42116880296248E-06"
+        ixz="4.83949913316874E-06"
+        iyy="4.37388421785852E-05"
+        iyz="2.28124220763586E-06"
+        izz="2.32477089204175E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/wrist_yaw_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/wrist_yaw_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wrist_yaw"
+    type="revolute">
+    <origin
+      xyz="-0.03 0.029668 0.0312"
+      rpy="-1.5708 0.20118 3.1414" />
+    <parent
+      link="wrist_pitch_link" />
+    <child
+      link="wrist_yaw_link" />
+    <axis
+      xyz="0.00022843 0 1" />
+    <limit
+      lower="-0.4"
+      upper="0.8"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="thumb_rotation_link">
+    <inertial>
+      <origin
+        xyz="0.00445423561247169 -0.00447954303952378 0.0134327327971311"
+        rpy="0 0 0" />
+      <mass
+        value="0.00680595160045937" />
+      <inertia
+        ixx="6.56752823836666E-07"
+        ixy="5.76331468331032E-08"
+        ixz="-1.79364704290722E-07"
+        iyy="6.74565812642837E-07"
+        iyz="1.11937304457042E-07"
+        izz="4.15097513710372E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/thumb_rotation_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/thumb_rotation_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_rotation"
+    type="revolute">
+    <origin
+      xyz="0.009038 -0.02179 -0.0067894"
+      rpy="-1.5646 0.7531 -2.0663" />
+    <parent
+      link="wrist_yaw_link" />
+    <child
+      link="thumb_rotation_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.6"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="thumb_flex_1_link">
+    <inertial>
+      <origin
+        xyz="-0.0172540662149068 -0.000298018306269243 8.3855068573363E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.00553642424740712" />
+      <inertia
+        ixx="1.81716714056048E-07"
+        ixy="-1.58727370205377E-08"
+        ixz="4.57769166189213E-12"
+        iyy="4.94463937455766E-07"
+        iyz="4.14461530148311E-11"
+        izz="4.63826127282821E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/thumb_flex_1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/thumb_flex_1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_flex_1"
+    type="revolute">
+    <origin
+      xyz="0.012364 -0.0081139 0.02838"
+      rpy="1.2255 1.5101 2.7598" />
+    <parent
+      link="thumb_rotation_link" />
+    <child
+      link="thumb_flex_1_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="thumb_flex_2_link">
+    <inertial>
+      <origin
+        xyz="0.00785760782896831 -0.013132275623729 -6.68970224436405E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.00472123785394909" />
+      <inertia
+        ixx="2.86757283366502E-07"
+        ixy="8.60039647041826E-08"
+        ixz="-3.56066848211496E-11"
+        iyy="2.0872016349648E-07"
+        iyz="-1.93830959357608E-11"
+        izz="3.13925470076087E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/thumb_flex_2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/thumb_flex_2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_flex_2"
+    type="revolute">
+    <origin
+      xyz="-0.031934 -0.0015061 0.00015171"
+      rpy="0 0 -2.1915" />
+    <parent
+      link="thumb_flex_1_link" />
+    <child
+      link="thumb_flex_2_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="thumb_flex_3_link">
+    <inertial>
+      <origin
+        xyz="0.00791230756500147 -0.0128040638872247 -0.00012394936517976"
+        rpy="0 0 0" />
+      <mass
+        value="0.00421058883277422" />
+      <inertia
+        ixx="2.30452266072515E-07"
+        ixy="7.20404642138928E-08"
+        ixz="-2.64277495742001E-12"
+        iyy="1.68100000845952E-07"
+        iyz="-1.88183383901283E-12"
+        izz="2.6353162616775E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/thumb_flex_3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/thumb_flex_3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_flex_3"
+    type="revolute">
+    <origin
+      xyz="0.0151257336794099 -0.0235629408318759 0"
+      rpy="0 0 -0.2" />
+    <parent
+      link="thumb_flex_2_link" />
+    <child
+      link="thumb_flex_3_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger1_flex_1_link">
+    <inertial>
+      <origin
+        xyz="6.41715589938946E-05 -0.00673951164780318 0.000114936297862866"
+        rpy="0 0 0.2" />
+      <mass
+        value="0.00128202259986545" />
+      <inertia
+        ixx="2.98272171726228E-08"
+        ixy="2.3282831268548E-10"
+        ixz="-4.46768717323756E-11"
+        iyy="3.83651923340701E-08"
+        iyz="-2.03568578093711E-10"
+        izz="2.51565363866746E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger1_flex_1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger1_flex_1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger1_flex_1"
+    type="revolute">
+    <origin
+      xyz="0.09201 -0.010742 -0.0023237"
+      rpy="3.0784 -0.014349 -1.913" />
+    <parent
+      link="wrist_yaw_link" />
+    <child
+      link="finger1_flex_1_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger1_wave_link">
+    <inertial>
+      <origin
+        xyz="0.0133040092380224 -3.68975894937192E-05 0.000195839861396166"
+        rpy="0 0 0" />
+      <mass
+        value="0.004425128280883" />
+      <inertia
+        ixx="1.46064757997333E-07"
+        ixy="-9.08368443904974E-10"
+        ixz="-1.32316743755936E-10"
+        iyy="2.88665359707601E-07"
+        iyz="-3.07139539481184E-11"
+        izz="3.08430669796211E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger1_wave_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger1_wave_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger1_wave"
+    type="revolute">
+    <origin
+      xyz="-0.00012600023235862 -0.0108890841808943 5.04638072942223E-05"
+      rpy="-1.5707963267949 0 -1.5707963267949" />
+    <parent
+      link="finger1_flex_1_link" />
+    <child
+      link="finger1_wave_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.4"
+      upper="0.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger1_flex_2_link">
+    <inertial>
+      <origin
+        xyz="0.014316739044928 0.000415865729490206 -0.000125412616509733"
+        rpy="0 0 0" />
+      <mass
+        value="0.00394955347070904" />
+      <inertia
+        ixx="1.11434393876259E-07"
+        ixy="-7.10975726985374E-11"
+        ixz="-2.48870060108615E-11"
+        iyy="2.43807858690951E-07"
+        iyz="6.1452886938197E-11"
+        izz="2.25299142096418E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger1_flex_2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger1_flex_2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger1_flex_2"
+    type="revolute">
+    <origin
+      xyz="0.025485 -7.3708E-05 -0.00028741"
+      rpy="1.5708 -0.2 0" />
+    <parent
+      link="finger1_wave_link" />
+    <child
+      link="finger1_flex_2_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger1_flex_3_link">
+    <inertial>
+      <origin
+        xyz="0.0151376438453681 0.000857089234134426 -2.03668120690088E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0042106506948786" />
+      <inertia
+        ixx="1.20795420730516E-07"
+        ixy="1.6486174327367E-09"
+        ixz="-7.53577281476393E-13"
+        iyy="2.77765719034805E-07"
+        iyz="1.12287225284569E-12"
+        izz="2.6354138407324E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger1_flex_3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger1_flex_3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger1_flex_3"
+    type="revolute">
+    <origin
+      xyz="0.025781 0.00039753 -0.00010359"
+      rpy="0 0 0.2" />
+    <parent
+      link="finger1_flex_2_link" />
+    <child
+      link="finger1_flex_3_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="finger1_flex_2"
+      multiplier="1"
+      offset="0" />
+  </joint>
+  <link
+    name="finger2_flex_1_link">
+    <inertial>
+      <origin
+        xyz="-6.4171609252206E-05 0.00673951187704214 0.000114936311698691"
+        rpy="0 0 0" />
+      <mass
+        value="0.00128202261271696" />
+      <inertia
+        ixx="2.98272037012632E-08"
+        ixy="2.32829820676423E-10"
+        ixz="4.46773625899388E-11"
+        iyy="3.83651710531958E-08"
+        iyz="2.035693686655E-10"
+        izz="2.51565434612467E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger2_flex_1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger2_flex_1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger2_flex_1"
+    type="revolute">
+    <origin
+      xyz="0.093891 -0.0058121 0.016212"
+      rpy="3.1113 0.015919 1.271" />
+    <parent
+      link="wrist_yaw_link" />
+    <child
+      link="finger2_flex_1_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger2_wave_link">
+    <inertial>
+      <origin
+        xyz="0.0133040094036788 -3.68976451690026E-05 0.000195839865573783"
+        rpy="0 0 0" />
+      <mass
+        value="0.00442512847083329" />
+      <inertia
+        ixx="1.46064757712793E-07"
+        ixy="-9.08368241274466E-10"
+        ixz="-1.32323901542128E-10"
+        iyy="2.88665366704506E-07"
+        iyz="-3.07138013778153E-11"
+        izz="3.0843067684454E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger2_wave_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger2_wave_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger2_wave"
+    type="revolute">
+    <origin
+      xyz="0.000126000232579249 0.0108890841806688 5.04638088258402E-05"
+      rpy="-1.5707963267949 0 1.5707963267949" />
+    <parent
+      link="finger2_flex_1_link" />
+    <child
+      link="finger2_wave_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.4"
+      upper="0.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger2_flex_2_link">
+    <inertial>
+      <origin
+        xyz="0.0142995097325663 -0.000816077390839318 -0.000125412665385741"
+        rpy="0 0 0" />
+      <mass
+        value="0.00394955346984009" />
+      <inertia
+        ixx="1.12399925203935E-07"
+        ixy="1.12642590767279E-08"
+        ixz="-1.95136188173194E-11"
+        iyy="2.42842327520903E-07"
+        iyz="6.33643980433043E-11"
+        izz="2.25299141904822E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger2_flex_2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger2_flex_2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger2_flex_2"
+    type="revolute">
+    <origin
+      xyz="0.0254850575645311 -7.37081134619989E-05 -0.000287406526433061"
+      rpy="1.5707963267949 -0.2860478199208827 0" />
+    <parent
+      link="finger2_wave_link" />
+    <child
+      link="finger2_flex_2_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger2_flex_3_link">
+    <inertial>
+      <origin
+        xyz="0.0151376433773029 0.000857089340402045 -2.03670621421841E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0042106501527849" />
+      <inertia
+        ixx="1.20795408147891E-07"
+        ixy="1.648641457189E-09"
+        ixz="-7.63225809198287E-13"
+        iyy="2.77765688055138E-07"
+        iyz="1.10745514416429E-12"
+        izz="2.63541349069069E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger2_flex_3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger2_flex_3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger2_flex_3"
+    type="revolute">
+    <origin
+      xyz="0.0257194095625802 -0.00181957116269919 -0.000103592435076769"
+      rpy="0 0 0.11396" />
+    <parent
+      link="finger2_flex_2_link" />
+    <child
+      link="finger2_flex_3_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="finger2_flex_2"
+      multiplier="1"
+      offset="0" />
+  </joint>
+  <link
+    name="finger3_flex_1_link">
+    <inertial>
+      <origin
+        xyz="0.0067395120085339 6.41715791921404E-05 0.000114936077261721"
+        rpy="0 0 0" />
+      <mass
+        value="0.00128202262882039" />
+      <inertia
+        ixx="3.83651543829955E-08"
+        ixy="-2.32831080194556E-10"
+        ixz="2.03572575624084E-10"
+        iyy="2.98271968391782E-08"
+        iyz="-4.46776977701006E-11"
+        izz="2.51565504716258E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger3_flex_1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger3_flex_1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger3_flex_1"
+    type="revolute">
+    <origin
+      xyz="0.091384 -0.011802 0.037035"
+      rpy="-3.0395 -0.16875 -0.258645" />
+    <parent
+      link="wrist_yaw_link" />
+    <child
+      link="finger3_flex_1_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger3_wave_link">
+    <inertial>
+      <origin
+        xyz="0.0133040063242192 -3.68956479587651E-05 0.000195841003180569"
+        rpy="0 0 0.2" />
+      <mass
+        value="0.00442513255701265" />
+      <inertia
+        ixx="1.46064784401181E-07"
+        ixy="-9.08340827044889E-10"
+        ixz="-1.32300130470921E-10"
+        iyy="2.88665423228972E-07"
+        iyz="-3.0729841277413E-11"
+        izz="3.08430770665143E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger3_wave_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger3_wave_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger3_wave"
+    type="revolute">
+    <origin
+      xyz="0.0108890841805971 -0.000126000232887821 5.04638079424635E-05"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="finger3_flex_1_link" />
+    <child
+      link="finger3_wave_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.4"
+      upper="0.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger3_flex_2_link">
+    <inertial>
+      <origin
+        xyz="0.0143167383341769 0.000415867555279392 -0.000125411877940448"
+        rpy="0 0 0" />
+      <mass
+        value="0.00394955419457966" />
+      <inertia
+        ixx="1.11434414296456E-07"
+        ixy="-7.10953782949727E-11"
+        ixz="-2.48657173251613E-11"
+        iyy="2.43807870812142E-07"
+        iyz="6.14648695632498E-11"
+        izz="2.25299153737175E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger3_flex_2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger3_flex_2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger3_flex_2"
+    type="revolute">
+    <origin
+      xyz="0.025485 -7.3708E-05 -0.00028741"
+      rpy="1.5708 -0.2 0" />
+    <parent
+      link="finger3_wave_link" />
+    <child
+      link="finger3_flex_2_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger3_flex_3_link">
+    <inertial>
+      <origin
+        xyz="0.0151376446437601 0.000857086965479162 -2.03628561187691E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.00421065220662919" />
+      <inertia
+        ixx="1.20795446894163E-07"
+        ixy="1.6485708216243E-09"
+        ixz="-6.68340427330197E-13"
+        iyy="2.7776586123585E-07"
+        iyz="1.24713712274307E-12"
+        izz="2.63541455304458E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger3_flex_3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger3_flex_3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger3_flex_3"
+    type="revolute">
+    <origin
+      xyz="0.025781 0.00039753 -0.00010359"
+      rpy="0 0 0.2" />
+    <parent
+      link="finger3_flex_2_link" />
+    <child
+      link="finger3_flex_3_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="finger3_flex_2"
+      multiplier="1"
+      offset="0" />
+  </joint>
+  <link
+    name="finger4_flex_1_link">
+    <inertial>
+      <origin
+        xyz="0.00673951163799003 6.41716525855707E-05 0.000114936183322867"
+        rpy="0 0 0" />
+      <mass
+        value="0.0012820226148298" />
+      <inertia
+        ixx="3.83651884912059E-08"
+        ixy="-2.32828361767235E-10"
+        ixz="2.03566044366163E-10"
+        iyy="2.98272174733621E-08"
+        iyz="-4.46772759246054E-11"
+        izz="2.51565391519903E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger4_flex_1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger4_flex_1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger4_flex_1"
+    type="revolute">
+    <origin
+      xyz="0.083123 -0.019685 0.056785"
+      rpy="-2.9191 -0.36175 -0.296196" />
+    <parent
+      link="wrist_yaw_link" />
+    <child
+      link="finger4_flex_1_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger4_wave_link">
+    <inertial>
+      <origin
+        xyz="-0.00239575100350885 0.0130865701367044 0.000195841517914658"
+        rpy="0 0 0" />
+      <mass
+        value="0.00442513243435949" />
+      <inertia
+        ixx="2.83573598745653E-07"
+        ixy="2.6476328719446E-08"
+        ixz="5.43972960072828E-11"
+        iyy="1.51156622519774E-07"
+        iyz="-1.24444829125707E-10"
+        izz="3.08430762459688E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger4_wave_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger4_wave_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger4_wave"
+    type="revolute">
+    <origin
+      xyz="0.0108890841425218 -0.000126000240202657 5.04637949292619E-05"
+      rpy="1.57079632679511 -1.38695861712591 3.14159265358958" />
+    <parent
+      link="finger4_flex_1_link" />
+    <child
+      link="finger4_wave_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.4"
+      upper="0.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger4_flex_2_link">
+    <inertial>
+      <origin
+        xyz="0.014316738335665 0.000415867593749203 -0.000125411939252251"
+        rpy="0 0 0" />
+      <mass
+        value="0.00394955419886206" />
+      <inertia
+        ixx="1.11434414462733E-07"
+        ixy="-7.10950905961385E-11"
+        ixz="-2.48656682255417E-11"
+        iyy="2.43807871082392E-07"
+        iyz="6.14649720534142E-11"
+        izz="2.2529915357055E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger4_flex_2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger4_flex_2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger4_flex_2"
+    type="revolute">
+    <origin
+      xyz="-0.0045863 0.025069 -0.00028741"
+      rpy="1.5708 -0.2 1.7546" />
+    <parent
+      link="finger4_wave_link" />
+    <child
+      link="finger4_flex_2_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger4_flex_3_link">
+    <inertial>
+      <origin
+        xyz="0.0151376480655835 0.000857083526202729 -2.0357503370122E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.00421065611330899" />
+      <inertia
+        ixx="1.20795515509294E-07"
+        ixy="1.64842370836551E-09"
+        ixz="-5.50085838023947E-13"
+        iyy="2.77766177925184E-07"
+        iyz="1.43833555987272E-12"
+        izz="2.63541698202196E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger4_flex_3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hopejr_arm_description/meshes/finger4_flex_3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger4_flex_3"
+    type="revolute">
+    <origin
+      xyz="0.025780629110931 0.000397530026604503 -0.000103592434960886"
+      rpy="0 0 0.2" />
+    <parent
+      link="finger4_flex_2_link" />
+    <child
+      link="finger4_flex_3_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.6"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="finger4_flex_2"
+      multiplier="1"
+      offset="0" />
+  </joint>
+  
+</robot>

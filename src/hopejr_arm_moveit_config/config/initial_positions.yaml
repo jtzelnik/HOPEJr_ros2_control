@@ -1,0 +1,26 @@
+# Default initial positions for hopejr_arm's ros2_control fake system
+
+initial_positions:
+  elbow_pitch: 0
+  elbow_yaw: 0
+  finger1_flex_1: 0
+  finger1_flex_2: 0
+  finger1_wave: 0
+  finger2_flex_1: 0
+  finger2_flex_2: 0
+  finger2_wave: 0
+  finger3_flex_1: 0
+  finger3_flex_2: 0
+  finger3_wave: 0
+  finger4_flex_1: 0
+  finger4_flex_2: 0
+  finger4_wave: 0
+  shoulder_pitch: 0
+  shoulder_roll: 0
+  thumb_flex_1: 0
+  thumb_flex_2: 0
+  thumb_flex_3: 0
+  thumb_rotation: 0
+  wrist_pitch: 0
+  wrist_roll: 0
+  wrist_yaw: 0

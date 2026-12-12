@@ -1,0 +1,9 @@
+<library path="hopejr_arm_controllers">
+    <class  name="hopejr_arm_controller/HOPEJrArmController"
+            type="hopejr_arm_controller::HOPEJrArmController"
+            base_class_type="controller_interface::ControllerInterface">
+        <description>
+            Forward joint commands with a complementary filter
+        </description>
+    </class>
+</library>

@@ -1,0 +1,10 @@
+# VS Code per-machine state (IntelliSense caches, etc.)
+.vscode/
+
+# colcon build output
+build/
+install/
+log/
+
+# archives
+*.zip

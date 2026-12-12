@@ -1,0 +1,153 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <ros2_control name="hopejr_arm_hardware_interface" type="system">
+    <hardware>
+    <!--
+      <plugin>mock_components/GenericSystem</plugin>
+      <param name="calculate_dynamics">true</param> 
+    -->
+      <plugin>hopejr_arm_hardware/HOPEJrArmHardwareInterface</plugin>
+      
+    </hardware>
+    
+    <joint name="shoulder_pitch">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="shoulder_roll">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="elbow_yaw">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="elbow_pitch">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="wrist_roll">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="wrist_pitch">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="wrist_yaw">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger1_flex_1">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger1_flex_2">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger1_wave">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger2_flex_1">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger2_flex_2">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger2_wave">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger3_flex_1">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger3_flex_2">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger3_wave">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger4_flex_1">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger4_flex_2">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="finger4_wave">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="thumb_rotation">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="thumb_flex_1">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="thumb_flex_2">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+    <joint name="thumb_flex_3">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+    </joint>
+  </ros2_control>
+</robot>

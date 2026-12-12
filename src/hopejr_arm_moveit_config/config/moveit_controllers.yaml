@@ -1,0 +1,32 @@
+# MoveIt uses this configuration for controller management
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - hopejr_arm_controller
+
+  hopejr_arm_controller:
+    type: FollowJointTrajectory
+    joints:
+      - shoulder_pitch
+      - shoulder_roll
+      - elbow_yaw
+      - elbow_pitch
+      - wrist_roll
+      - wrist_pitch
+      - wrist_yaw
+      - finger1_flex_1
+      - finger1_flex_2
+      - finger2_flex_1
+      - finger2_flex_2
+      - finger3_flex_1
+      - finger3_flex_2
+      - finger4_flex_1
+      - finger4_flex_2
+      - thumb_rotation
+      - thumb_flex_1
+      - thumb_flex_2
+      - thumb_flex_3
+    action_ns: follow_joint_trajectory
+    default: true

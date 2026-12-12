@@ -1,0 +1,42 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 2 # Hz
+
+    hopejr_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+hopejr_arm_controller:
+  ros__parameters:
+    joints:
+      - shoulder_pitch
+      - shoulder_roll
+      - elbow_yaw
+      - elbow_pitch
+      - wrist_roll
+      - wrist_pitch
+      - wrist_yaw
+      - finger1_flex_1
+      - finger1_flex_2
+      - finger1_wave
+      - finger2_flex_1
+      - finger2_flex_2
+      - finger2_wave
+      - finger3_flex_1
+      - finger3_flex_2
+      - finger3_wave
+      - finger4_flex_1
+      - finger4_flex_2
+      - finger4_wave
+      - thumb_rotation
+      - thumb_flex_1
+      - thumb_flex_2
+      - thumb_flex_3
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+    allow_nonzero_velocity_at_trajectory_end: true
+    allow_partial_joints_goal: true

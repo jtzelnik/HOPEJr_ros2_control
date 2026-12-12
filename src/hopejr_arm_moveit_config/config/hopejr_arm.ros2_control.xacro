@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="hopejr_arm_ros2_control" params="name initial_positions_file">
+        <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
+
+        <ros2_control name="${name}" type="system">
+            <hardware>
+                <!-- By default, set up controllers for simulation. This won't work on real hardware -->
+                <plugin>mock_components/GenericSystem</plugin>
+            </hardware>
+            <joint name="shoulder_pitch">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['shoulder_pitch']}</param>
+                </state_interface>
+            </joint>
+            <joint name="shoulder_roll">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['shoulder_roll']}</param>
+                </state_interface>
+            </joint>
+            <joint name="elbow_yaw">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['elbow_yaw']}</param>
+                </state_interface>
+            </joint>
+            <joint name="elbow_pitch">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['elbow_pitch']}</param>
+                </state_interface>
+            </joint>
+            <joint name="wrist_roll">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['wrist_roll']}</param>
+                </state_interface>
+            </joint>
+            <joint name="wrist_pitch">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['wrist_pitch']}</param>
+                </state_interface>
+            </joint>
+            <joint name="wrist_yaw">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['wrist_yaw']}</param>
+                </state_interface>
+            </joint>
+            <joint name="finger1_flex_1">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['finger1_flex_1']}</param>
+                </state_interface>
+            </joint>
+            <joint name="finger1_flex_2">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['finger1_flex_2']}</param>
+                </state_interface>
+            </joint>
+            <joint name="finger2_flex_1">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['finger2_flex_1']}</param>
+                </state_interface>
+            </joint>
+            <joint name="finger2_flex_2">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['finger2_flex_2']}</param>
+                </state_interface>
+            </joint>
+            <joint name="finger3_flex_1">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['finger3_flex_1']}</param>
+                </state_interface>
+            </joint>
+            <joint name="finger3_flex_2">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['finger3_flex_2']}</param>
+                </state_interface>
+            </joint>
+            <joint name="finger4_flex_1">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['finger4_flex_1']}</param>
+                </state_interface>
+            </joint>
+            <joint name="finger4_flex_2">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['finger4_flex_2']}</param>
+                </state_interface>
+            </joint>
+            <joint name="thumb_rotation">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['thumb_rotation']}</param>
+                </state_interface>
+            </joint>
+            <joint name="thumb_flex_1">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['thumb_flex_1']}</param>
+                </state_interface>
+            </joint>
+            <joint name="thumb_flex_2">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['thumb_flex_2']}</param>
+                </state_interface>
+            </joint>
+            <joint name="thumb_flex_3">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['thumb_flex_3']}</param>
+                </state_interface>
+            </joint>
+        </ros2_control>
+    </xacro:macro>
+</robot>

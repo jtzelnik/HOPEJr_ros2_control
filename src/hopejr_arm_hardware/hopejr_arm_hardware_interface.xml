@@ -1,0 +1,9 @@
+<library path="hopejr_arm_hardware">
+    <class  name="hopejr_arm_hardware/HOPEJrArmHardwareInterface"
+            type="hopejr_arm_hardware::HOPEJrArmHardwareInterface"
+            base_class_type="hardware_interface::SystemInterface">
+        <description>
+            Hardware interface for HOPEJr arm
+        </description>
+    </class>
+</library>
