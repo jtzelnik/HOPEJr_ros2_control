@@ -4,7 +4,7 @@
   <img src="docs/media/arm_small.gif" width="49%" alt="HOPEJr arm driven with a gamepad">
   <img src="docs/media/HOPEJrRviz.png" width="49%" alt="HOPEJr arm model in RViz">
 </p>
-<p align="center"><em>Left: the physical arm under gamepad teleop. Right: the arm model in RViz.</em></p>
+<p align="center"><em>Left: the physical arm under MoveIt teleop. Right: the arm model in RViz.</em></p>
 
 ROS 2 workspace for the HOPEJr humanoid arm: a 23-joint arm and hand (7 arm DOF + 16 finger/thumb joints) driven by Feetech serial-bus servos through `ros2_control`, with MoveIt planning and gamepad teleoperation.
 
