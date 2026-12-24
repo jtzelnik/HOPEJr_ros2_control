@@ -15,8 +15,7 @@ find_package(pluginlib REQUIRED)
 add_library(
   ${PROJECT_NAME} SHARED
   src/hopejr_arm_hardware_interface.cpp   # <-- plugin class with PLUGINLIB_EXPORT_CLASS
-  src/scscl_driver.cpp
-  src/sms_sts_driver.cpp
+  src/servo_bus.cpp                       # all serial communication with the servos
 
   src/third_party/feetech/SCS.cpp        # Feetech core code
   src/third_party/feetech/SCSCL.cpp      # SCSCL class (constructor was undefined)

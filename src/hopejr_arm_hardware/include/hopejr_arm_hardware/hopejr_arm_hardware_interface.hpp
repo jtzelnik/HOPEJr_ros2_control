@@ -1,19 +1,46 @@
 #ifndef HOPEJR_ARM_HARDWARE_INTERFACE_HPP
 #define HOPEJR_ARM_HARDWARE_INTERFACE_HPP
 
-#include "hardware_interface/system_interface.hpp"
-#include "hopejr_arm_hardware/scscl_driver.hpp"
-#include "hopejr_arm_hardware/sms_sts_driver.hpp"
+#include <chrono>
+#include <optional>
+#include <string>
+#include <vector>
 
-constexpr double PI = 3.14159265358979323846;
+#include "hardware_interface/system_interface.hpp"
+#include "hopejr_arm_hardware/servo_bus.hpp"
 
 namespace hopejr_arm_hardware {
+
+// Everything the driver knows about one servo.
+struct Servo
+{
+        // settings, read from hopejr_arm.ros2_control.xacro at startup
+    std::string name;               // e.g. "servo_23_finger4_mcp_left"
+    int id = 0;
+    ServoSeries series = ServoSeries::STS;
+    std::string joint;              // the joint this servo moves
+    bool feedback = true;           // does this servo report the joint's angle?
+    double neutral = 0.0;           // steps when the joint is at 0 rad
+    double steps_per_rad = 0.0;     // negative = the servo turns opposite to the joint
+    int min_step = 0;               // the driver never commands a goal outside min_step..max_step
+    int max_step = 0;
+    double round_rad = 0.0;         // round angles to multiples of this. 0 = no rounding
+
+        // live state
+    ServoReading last;              // last GOOD reading
+    bool online = false;
+    int misses_in_a_row = 0;
+    int missed_total = 0;           // since startup
+    int last_goal = -1;             // last goal sent, -1 = none yet
+    std::chrono::steady_clock::time_point last_goal_time;
+};
 
 class HOPEJrArmHardwareInterface : public hardware_interface::SystemInterface
 {
 public:
         // Lifecycle Node Override
     hardware_interface::CallbackReturn on_configure(const rclcpp_lifecycle::State & previous_state) override;
+    hardware_interface::CallbackReturn on_cleanup(const rclcpp_lifecycle::State & previous_state) override;
     hardware_interface::CallbackReturn on_activate(const rclcpp_lifecycle::State & previous_state) override;
     hardware_interface::CallbackReturn on_deactivate(const rclcpp_lifecycle::State & previous_state) override;
 
@@ -23,187 +50,34 @@ public:
     hardware_interface::return_type write(const rclcpp::Time & time, const rclcpp::Duration & period) override;
 
 private:
-    std::shared_ptr<SCSCLDriver> scscl_driver_;
-    std::shared_ptr<SMSSTSDriver> sms_sts_driver_;
-    
-        //servo IDs
-    
-    int SHOULDER_PITCH_ID_;
-    int SHOULDER_ROLL_ID_;
-    int ELBOW_YAW_ID_;
-    int ELBOW_PITCH_ID_;
-    int WRIST_ROLL_ID_;
-    int WRIST_PITCH_ID_;
-    int WRIST_YAW_ID_;
-    int THUMB_ROTATION_ID_;
-    int THUMB_FLEX_1_ID_;
-    int THUMB_FLEX_2_ID_;
-    int THUMB_FLEX_3_ID_;
-    
-    int FINGER1_MCP_LEFT_ID_;
-    int FINGER1_MCP_RIGHT_ID_;
-    int FINGER1_FLEX_1_ID_;
-    int FINGER1_FLEX_2_ID_;
-    int FINGER2_MCP_LEFT_ID_;
-    int FINGER2_MCP_RIGHT_ID_;
-    int FINGER2_FLEX_2_ID_;
-    int FINGER3_MCP_LEFT_ID_;
-    int FINGER3_MCP_RIGHT_ID_;
-    int FINGER3_FLEX_2_ID_;
-    int FINGER4_MCP_LEFT_ID_;
-    int FINGER4_MCP_RIGHT_ID_;
-    int FINGER4_FLEX_2_ID_;
+    void load_settings();                       // fill servos_ from the xacro. Throws if something is wrong
+    void find_groups();                         // work out which arm servos can share a request
+    bool group_answers(const std::vector<int> & ids);   // do all of these reply when asked together?
+    void read_cycle();                          // one round of reading: whole arm, part of the hand
+    void record(Servo & servo, const std::optional<ServoReading> & reading);    // store a result or count a miss
+    void publish_states();                      // hand the latest values to ros2_control
+    bool joint_is_healthy(const std::string & joint) const;     // are all of its servos answering?
+    double to_radians(const Servo & servo) const;
+    int to_goal_step(const Servo & servo, double radians) const;
 
+    ServoBus bus_;
+    std::vector<Servo> servos_;
+    std::vector<std::vector<size_t>> groups_;   // each entry lists arm servos (positions in servos_) read together
+    size_t next_hand_servo_ = 0;                // where the next partial hand read starts
+    size_t next_offline_servo_ = 0;             // which silent servo to try next
+    std::chrono::steady_clock::time_point last_retry_time_;
 
-        //joint states [radians]
-    
-    double shoulder_pitch_pos_rad_;
-    double shoulder_roll_pos_rad_;
-    double elbow_yaw_pos_rad_;
-    double elbow_pitch_pos_rad_;
-    double wrist_roll_pos_rad_;
-    double wrist_pitch_pos_rad_;
-    double wrist_yaw_pos_rad_;
-    
-    double thumb_rotation_pos_rad_;
-    double thumb_flex_1_pos_rad_;
-    double thumb_flex_2_pos_rad_;
-    double thumb_flex_3_pos_rad_;
-    
-    double finger1_flex_1_pos_rad_;
-    double finger1_wave_pos_rad_;
-    double finger1_flex_2_pos_rad_;
-    double finger2_flex_1_pos_rad_;
-    double finger2_wave_pos_rad_;
-    double finger2_flex_2_pos_rad_;
-    double finger3_flex_1_pos_rad_;
-    double finger3_wave_pos_rad_;
-    double finger3_flex_2_pos_rad_;
-    double finger4_flex_1_pos_rad_;
-    double finger4_wave_pos_rad_;
-    double finger4_flex_2_pos_rad_;
-
-        //actuator states [steps]
-    
-    double shoulder_pitch_pos_step_;
-    double shoulder_roll_pos_step_;
-    double elbow_yaw_pos_step_;
-    double elbow_pitch_pos_step_;
-    double wrist_roll_pos_step_;
-    double wrist_yaw_pos_step_;
-    double wrist_pitch_pos_step_;
-    
-    double thumb_rotation_pos_step_;
-    double thumb_flex_1_pos_step_;
-    double thumb_flex_2_pos_step_;
-    double thumb_flex_3_pos_step_;
-    
-    double finger1_mcp_left_pos_step_;
-    double finger1_mcp_right_pos_step_;
-    double finger1_flex_2_pos_step_;
-    double finger2_mcp_left_pos_step_;
-    double finger2_mcp_right_pos_step_;
-    double finger2_flex_2_pos_step_;
-    double finger3_mcp_left_pos_step_;
-    double finger3_mcp_right_pos_step_;
-    double finger3_flex_2_pos_step_;
-    double finger4_mcp_left_pos_step_;
-    double finger4_mcp_right_pos_step_;
-    double finger4_flex_2_pos_step_;
-
-    // relaxed positions in steps
-
-    int SHOULDER_PITCH_NEUTRAL_;
-    int SHOULDER_ROLL_NEUTRAL_;
-    int ELBOW_YAW_NEUTRAL_;
-    int ELBOW_PITCH_NEUTRAL_;
-    int WRIST_ROLL_NEUTRAL_;
-    int WRIST_PITCH_NEUTRAL_;
-    int WRIST_YAW_NEUTRAL_;
-
-
-    int THUMB_ROTATION_NEUTRAL_;
-    int THUMB_FLEX_1_NEUTRAL_;
-    int THUMB_FLEX_2_NEUTRAL_;
-    int THUMB_FLEX_3_NEUTRAL_;
-
-    int FINGER1_MCP_LEFT_NEUTRAL_;
-    int FINGER1_MCP_RIGHT_NEUTRAL_;
-    int FINGER1_FLEX_2_NEUTRAL_;
-
-    int FINGER2_MCP_LEFT_NEUTRAL_;
-    int FINGER2_MCP_RIGHT_NEUTRAL_;
-    int FINGER2_FLEX_2_NEUTRAL_;
-
-    int FINGER3_MCP_LEFT_NEUTRAL_;
-    int FINGER3_MCP_RIGHT_NEUTRAL_;
-    int FINGER3_FLEX_2_NEUTRAL_;
-
-    int FINGER4_MCP_LEFT_NEUTRAL_;
-    int FINGER4_MCP_RIGHT_NEUTRAL_;
-    int FINGER4_FLEX_2_NEUTRAL_;
-
-    // joint transformations in steps
-    int SHOULDER_PITCH_FACTOR_HI_;
-    int SHOULDER_PITCH_FACTOR_LO_;
-    int SHOULDER_ROLL_FACTOR_;
-    int ELBOW_YAW_FACTOR_;
-    int ELBOW_PITCH_FACTOR_;
-    int WRIST_ROLL_FACTOR_HI_;
-    int WRIST_ROLL_FACTOR_LO_;
-    int WRIST_PITCH_FACTOR_;
-    int WRIST_YAW_FACTOR_;
-
-    int THUMB_ROTATION_FACTOR_;
-    int THUMB_FLEX_1_FACTOR_;
-    int THUMB_FLEX_2_FACTOR_;
-    int THUMB_FLEX_3_FACTOR_;
-
-    int FINGER1_MCP_LEFT_FACTOR_;
-    int FINGER1_MCP_RIGHT_FACTOR_;
-    int FINGER1_FLEX_2_FACTOR_;
-
-    int FINGER2_MCP_LEFT_FACTOR_;
-    int FINGER2_MCP_RIGHT_FACTOR_;
-    int FINGER2_FLEX_2_FACTOR_;
-
-    int FINGER3_MCP_LEFT_FACTOR_;
-    int FINGER3_MCP_RIGHT_FACTOR_;
-    int FINGER3_FLEX_2_FACTOR_;
-
-    int FINGER4_MCP_LEFT_FACTOR_;
-    int FINGER4_MCP_RIGHT_FACTOR_;
-    int FINGER4_FLEX_2_FACTOR_;
-
-        //
-    double shoulder_pitch_pos_command_;
-    double shoulder_roll_pos_command_;
-    double elbow_yaw_pos_command_;
-    double elbow_pitch_pos_command_;
-    double wrist_roll_pos_command_;
-    double wrist_yaw_pos_command_;
-    double wrist_pitch_pos_command_;
-
-    double thumb_rotation_pos_command_;
-    double thumb_flex_1_pos_command_;
-    double thumb_flex_2_pos_command_;
-    double thumb_flex_3_pos_command_;
-    double finger1_flex_1_pos_command_;
-    double finger2_flex_1_pos_command_;
-    double finger3_flex_1_pos_command_;
-    double finger4_flex_1_pos_command_;
-    double finger1_flex_2_pos_command_;
-    double finger2_flex_2_pos_command_;
-    double finger3_flex_2_pos_command_;
-    double finger4_flex_2_pos_command_;
-
-    
+        // settings for the whole driver, also from the xacro
     std::string port_;
+    int reply_timeout_ms_ = 30;
+    int hand_reads_per_cycle_ = 4;
+    int misses_until_offline_ = 3;
+    int arm_speed_ = 256;
+    int arm_acceleration_ = 2;
+    int hand_move_time_ms_ = 1000;
 
 }; // class HOPEJrArmHardwareInterface
 
 } // namespace hopejr_arm_hardware
 
-
-
-#endif
+#endif // HOPEJR_ARM_HARDWARE_INTERFACE_HPP

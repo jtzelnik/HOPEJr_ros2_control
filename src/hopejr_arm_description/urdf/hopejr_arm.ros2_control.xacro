@@ -1,6 +1,48 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+  <!-- name of the servo adapter. The launch file can override it -->
+  <xacro:arg name="servo_port" default="/dev/ttyUSB0"/>
+
+  <!-- Servo steps per radian.
+       STS (arm):  4096 steps per full turn (2*pi rad).
+       SCS (hand): 1024 steps per 300 degrees. -->
+  <xacro:property name="sts_scale" value="${4096 / (2 * pi)}"/>
+  <xacro:property name="scs_scale" value="${1024 / radians(300)}"/>
+
+  <!-- A macro is a template: each <xacro:servo .../> line below expands into one full <gpio> block.
+       <gpio> is ros2_control's container for values that don't belong to a joint.
+         id, name       the servo's ID, and a label for logs and the GUI
+         series         sts (arm) or scs (hand)
+         joint          the joint it moves
+         neutral        servo steps when the joint is at 0 rad. Calibrate here
+         scale          steps per radian. Negative = the servo turns opposite to the joint
+         low, high      furthest the driver may go from neutral, in steps
+         rounding       round angles to multiples of this many radians, 0 = off
+         feedback       true for the one servo that reports the joint's angle -->
+  <xacro:macro name="servo" params="id name series joint neutral scale low high rounding:=0.0 feedback:=true">
+    <gpio name="servo_${id}_${name}">
+      <param name="id">${id}</param>
+      <param name="series">${series}</param>
+      <param name="joint">${joint}</param>
+      <param name="neutral">${neutral}</param>
+      <param name="steps_per_rad">${scale}</param>
+      <param name="min_offset">${low}</param>
+      <param name="max_offset">${high}</param>
+      <param name="round_rad">${rounding}</param>
+      <param name="feedback">${feedback}</param>
+      <state_interface name="raw_position"/>   <!-- steps -->
+      <state_interface name="raw_speed"/>      <!-- about steps per second -->
+      <state_interface name="load"/>           <!-- percent of full motor drive -->
+      <state_interface name="voltage"/>        <!-- volts -->
+      <state_interface name="temperature"/>    <!-- degrees C -->
+      <state_interface name="current"/>        <!-- amps, arm only -->
+      <state_interface name="status"/>         <!-- fault bits, 0 = healthy -->
+      <state_interface name="online"/>         <!-- 1 = answering, 0 = silent -->
+      <state_interface name="missed_reads"/>   <!-- count since startup -->
+    </gpio>
+  </xacro:macro>
+
   <ros2_control name="hopejr_arm_hardware_interface" type="system">
     <hardware>
     <!--
@@ -8,9 +50,44 @@
       <param name="calculate_dynamics">true</param> 
     -->
       <plugin>hopejr_arm_hardware/HOPEJrArmHardwareInterface</plugin>
-      
+      <param name="port">$(arg servo_port)</param>
+      <param name="reply_timeout_ms">30</param>      <!-- how long to wait for a servo to answer -->
+      <param name="hand_reads_per_cycle">4</param>   <!-- hand servos read per cycle, taking turns -->
+      <param name="misses_until_offline">3</param>   <!-- unanswered reads in a row before a servo counts as silent -->
+      <param name="arm_speed">256</param>            <!-- steps per second, about 0.39 rad/s -->
+      <param name="arm_acceleration">2</param>       <!-- times 8.7 degrees/s^2 -->
+      <param name="hand_move_time_ms">1000</param>   <!-- time a hand servo takes for each move -->
     </hardware>
-    
+
+    <!-- arm -->
+    <xacro:servo id="2" name="shoulder_pitch" series="sts" joint="shoulder_pitch" neutral="2160" scale="${sts_scale}" low="-512" high="1024"/>
+    <xacro:servo id="3" name="shoulder_roll"  series="sts" joint="shoulder_roll"  neutral="2630" scale="${sts_scale}" low="0"    high="1024"/>
+    <xacro:servo id="4" name="elbow_yaw"      series="sts" joint="elbow_yaw"      neutral="2260" scale="${sts_scale}" low="-700" high="700"/>
+    <xacro:servo id="5" name="elbow_pitch"    series="sts" joint="elbow_pitch"    neutral="2120" scale="${sts_scale}" low="0"    high="1024"/>
+    <xacro:servo id="6" name="wrist_roll"     series="sts" joint="wrist_roll"     neutral="600"  scale="${sts_scale}" low="-400" high="1400"/>
+    <xacro:servo id="7" name="wrist_pitch"    series="sts" joint="wrist_pitch"    neutral="2048" scale="${sts_scale}" low="-130" high="130"/>
+    <xacro:servo id="8" name="wrist_yaw"      series="sts" joint="wrist_yaw"      neutral="2048" scale="${sts_scale}" low="-390" high="390"/>
+
+    <!-- thumb. A scale of ${-100 / (pi/4)} means "-100 steps for pi/4 rad (45 degrees)" -->
+    <xacro:servo id="10" name="thumb_rotation" series="scs" joint="thumb_rotation" neutral="600" scale="${scs_scale}"       low="-250" high="250"/>
+    <xacro:servo id="11" name="thumb_flex_1"   series="scs" joint="thumb_flex_1"   neutral="800" scale="${-100 / (pi/4)}" low="-100" high="0" rounding="0.2"/>
+    <xacro:servo id="12" name="thumb_flex_2"   series="scs" joint="thumb_flex_2"   neutral="750" scale="${-300 / (pi/4)}" low="-300" high="0" rounding="0.2"/>
+    <xacro:servo id="13" name="thumb_flex_3"   series="scs" joint="thumb_flex_3"   neutral="750" scale="${-300 / (pi/4)}" low="-300" high="0" rounding="0.2"/>
+
+    <!-- fingers. Two servos bend each knuckle (flex_1). The left one reports its angle -->
+    <xacro:servo id="14" name="finger1_mcp_left"  series="scs" joint="finger1_flex_1" neutral="650" scale="${-350 / (pi/2)}" low="-350" high="0"   rounding="0.2"/>
+    <xacro:servo id="15" name="finger1_mcp_right" series="scs" joint="finger1_flex_1" neutral="350" scale="${440 / (pi/2)}"  low="0"    high="440" rounding="0.2" feedback="false"/>
+    <xacro:servo id="16" name="finger1_flex_2"    series="scs" joint="finger1_flex_2" neutral="350" scale="${300 / (pi/4)}"  low="0"    high="300" rounding="0.2"/>
+    <xacro:servo id="17" name="finger2_mcp_left"  series="scs" joint="finger2_flex_1" neutral="450" scale="${-300 / (pi/2)}" low="-300" high="0"   rounding="0.2"/>
+    <xacro:servo id="18" name="finger2_mcp_right" series="scs" joint="finger2_flex_1" neutral="280" scale="${415 / (pi/2)}"  low="0"    high="415" rounding="0.2" feedback="false"/>
+    <xacro:servo id="19" name="finger2_flex_2"    series="scs" joint="finger2_flex_2" neutral="350" scale="${300 / (pi/4)}"  low="0"    high="300" rounding="0.2"/>
+    <xacro:servo id="20" name="finger3_mcp_left"  series="scs" joint="finger3_flex_1" neutral="850" scale="${-275 / (pi/2)}" low="-275" high="0"   rounding="0.2"/>
+    <xacro:servo id="21" name="finger3_mcp_right" series="scs" joint="finger3_flex_1" neutral="125" scale="${300 / (pi/2)}"  low="0"    high="300" rounding="0.2" feedback="false"/>
+    <xacro:servo id="22" name="finger3_flex_2"    series="scs" joint="finger3_flex_2" neutral="400" scale="${300 / (pi/4)}"  low="0"    high="300" rounding="0.2"/>
+    <xacro:servo id="23" name="finger4_mcp_left"  series="scs" joint="finger4_flex_1" neutral="825" scale="${-225 / (pi/2)}" low="-225" high="0"   rounding="0.2"/>
+    <xacro:servo id="24" name="finger4_mcp_right" series="scs" joint="finger4_flex_1" neutral="130" scale="${275 / (pi/2)}"  low="0"    high="275" rounding="0.2" feedback="false"/>
+    <xacro:servo id="25" name="finger4_flex_2"    series="scs" joint="finger4_flex_2" neutral="50"  scale="${300 / (pi/4)}"  low="0"    high="300" rounding="0.2"/>
+
     <joint name="shoulder_pitch">
         <command_interface name="position"/>
         <state_interface name="position">

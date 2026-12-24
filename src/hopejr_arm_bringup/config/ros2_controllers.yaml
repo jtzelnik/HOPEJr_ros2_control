@@ -1,6 +1,6 @@
 controller_manager:
   ros__parameters:
-    update_rate: 2 # Hz
+    update_rate: 20 # Hz. At startup the driver logs the highest rate it can keep up with
 
     hopejr_arm_controller:
       type: joint_trajectory_controller/JointTrajectoryController

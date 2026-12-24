@@ -1,5 +1,8 @@
 <launch>
 
+      <!--name of the servo adapter. Override with servo_port:=/dev/ttyACM0-->
+  <arg name="servo_port" default="/dev/ttyUSB0"/>
+
       <!--depends on hopejr_arm_description-->
   <let name="urdf_path"
        value="$(find-pkg-share hopejr_arm_description)/urdf/hopejr_arm.urdf.xacro"/>
@@ -8,7 +11,7 @@
 
       <!--depends on robot_state_publisher-->
   <node pkg="robot_state_publisher" exec="robot_state_publisher" output="screen">
-    <param name="robot_description" value="$(command 'xacro $(var urdf_path)')"/>
+    <param name="robot_description" value="$(command 'xacro $(var urdf_path) servo_port:=$(var servo_port)')"/>
   </node>
 
       <!--depends on controller_manager-->
