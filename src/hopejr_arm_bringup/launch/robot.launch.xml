@@ -1,0 +1,27 @@
+<launch>
+  <!-- robot.launch.xml: runs on the computer wired to the arm (the Pi). No screen needed.
+       It starts the servo driver and its controllers. RViz and MoveIt run on the PC. -->
+
+  <!-- name of the servo adapter. Override with servo_port:=/dev/ttyACM0 -->
+  <arg name="servo_port" default="/dev/ttyUSB0"/>
+
+  <!-- path to the robot description -->
+  <let name="urdf_path"
+       value="$(find-pkg-share hopejr_arm_description)/urdf/hopejr_arm.urdf.xacro"/>
+
+  <!-- publishes the robot description, and turns joint angles into 3D link positions -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" output="screen">
+    <param name="robot_description" value="$(command 'xacro $(var urdf_path) servo_port:=$(var servo_port)')"/>
+  </node>
+
+  <!-- loads the servo driver and runs the control loop -->
+  <node pkg="controller_manager" exec="ros2_control_node" output="screen">
+    <param from="$(find-pkg-share hopejr_arm_bringup)/config/ros2_controllers.yaml"/>
+  </node>
+
+  <!-- publishes /joint_states and /dynamic_joint_states -->
+  <node pkg="controller_manager" exec="spawner" args="joint_state_broadcaster"/>
+
+  <!-- carries out trajectories -->
+  <node pkg="controller_manager" exec="spawner" args="hopejr_arm_controller"/>
+</launch>

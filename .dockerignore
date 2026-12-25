@@ -1,0 +1,7 @@
+# Folders Docker should not copy into the image
+.git
+**/.vscode
+**/build
+**/install
+**/log
+docs

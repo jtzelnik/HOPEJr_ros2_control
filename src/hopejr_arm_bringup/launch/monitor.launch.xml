@@ -1,0 +1,6 @@
+<launch>
+  <!-- monitor.launch.xml: runs on the PC while robot.launch.xml runs on the Pi.
+       It only watches: this RViz layout has no MoveIt panel, so it can't command the arm. -->
+  <node pkg="rviz2" exec="rviz2" output="screen"
+        args="-d $(find-pkg-share hopejr_arm_description)/rviz/urdf_config.rviz"/>
+</launch>

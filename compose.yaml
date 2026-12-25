@@ -1,0 +1,15 @@
+# compose.yaml: how to run the arm's container. "docker compose" reads this file.
+services:
+  arm:                              # the name used in commands, such as "docker compose logs arm"
+    build: .                        # build the image from the Dockerfile in this folder
+    image: hopejr_arm               # what to call that image
+    network_mode: host              # use the Pi's own network, so ROS on the PC can find it
+    environment:
+      ROS_DOMAIN_ID: "42"           # ROS channel number. The PC must use the same one
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0   # give the container the servo adapter. It must be plugged in first
+    cap_add:
+      - SYS_NICE                    # allow real-time priority for the control loop
+    stop_signal: SIGINT             # stop it the way Ctrl+C does
+    stop_grace_period: 15s          # time allowed to shut down before Docker forces it
+    restart: "no"                   # never start by itself: the arm should only move when you say so
