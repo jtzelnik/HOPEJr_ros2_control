@@ -6,6 +6,10 @@ services:
     network_mode: host              # use the Pi's own network, so ROS on the PC can find it
     environment:
       ROS_DOMAIN_ID: "42"           # ROS channel number. The PC must use the same one
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp   # the library that carries ROS messages. Also the same on the PC
+      # Cut messages into packets of 1400 bytes. The servo data is about 7000 bytes, and this
+      # network loses packets that it has to split itself.
+      FASTDDS_BUILTIN_TRANSPORTS: "UDPv4?max_msg_size=1400B"
     devices:
       - /dev/ttyUSB0:/dev/ttyUSB0   # give the container the servo adapter. It must be plugged in first
     cap_add:

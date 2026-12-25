@@ -1,0 +1,23 @@
+<launch>
+  <!-- pc_network.launch.xml: the settings the PC needs to talk to the Pi.
+       control.launch.xml and monitor.launch.xml include this file, so you don't launch it yourself.
+       <set_env> sets an environment variable for every program started after it, like "export"
+       in a terminal, but only within this launch. It overrides whatever .bashrc set. -->
+
+  <!-- the Pi's address. If it changes, run "hostname -I" on the Pi and edit this,
+       or add pi_address:=<new address> when you launch -->
+  <arg name="pi_address" default="192.168.78.47"/>
+
+  <!-- the library that carries ROS messages. With a different one from the Pi's,
+       you can see the arm but it ignores every command -->
+  <set_env name="RMW_IMPLEMENTATION" value="rmw_fastrtps_cpp"/>
+
+  <!-- the ROS channel. compose.yaml sets the same number on the Pi -->
+  <set_env name="ROS_DOMAIN_ID" value="42"/>
+
+  <!-- look for the Pi at this address, instead of relying on automatic discovery -->
+  <set_env name="ROS_STATIC_PEERS" value="$(var pi_address)"/>
+
+  <!-- small packets, for the same reason as in compose.yaml -->
+  <set_env name="FASTDDS_BUILTIN_TRANSPORTS" value="UDPv4?max_msg_size=1400B"/>
+</launch>
