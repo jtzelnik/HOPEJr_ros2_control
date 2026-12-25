@@ -1,0 +1,23 @@
+<launch>
+  <!-- control.launch.xml: runs on the PC while robot.launch.xml runs on the Pi.
+       It plans motions with MoveIt and sends them to the Pi. Unlike monitor.launch.xml,
+       this one CAN MOVE THE ARM. Use one or the other, not both. -->
+
+  <!-- The gamepad is off unless you add gamepad:=true, because its node still needs fixing:
+       after a MoveIt move, touching a stick sends the arm back toward its old pose. -->
+  <arg name="gamepad" default="false"/>
+
+  <!-- MoveIt: plans motions and sends them to the hopejr_arm_controller running on the Pi -->
+  <include file="$(find-pkg-share hopejr_arm_moveit_config)/launch/move_group.launch.py"/>
+
+  <!-- RViz with the MoveIt panel -->
+  <node pkg="rviz2" exec="rviz2" output="screen"
+        args="-d $(find-pkg-share hopejr_arm_bringup)/config/hopejr_arm_moveit.rviz"/>
+
+  <!-- Everything inside this group starts only if gamepad is true -->
+  <group if="$(var gamepad)">
+    <node pkg="joy_linux" exec="joy_linux_node"/>
+    <node pkg="hopejr_teleop" exec="velocity_to_position_node"/>
+    <node pkg="hopejr_teleop" exec="hopejr_arm_joy"/>
+  </group>
+</launch>
